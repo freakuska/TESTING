@@ -1,0 +1,31 @@
+name: Java build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - java/saucedemo-ui-tests
+          - java/demoqa-ui-tests
+          - java/finalsurge-ui-tests
+          - java/archive/the-internet-ui-tests
+          - java/archive/herokuapp-ui-tests
+          - java/archive/demoqa-allure-tests
+          - java/archive/demoqa-extended-ui-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - run: mvn -B -DskipTests package
+        working-directory: "${{ matrix.project }}"

@@ -25,7 +25,7 @@ public class LoginPage {
         return new RegistrationPage();
     }
 
-    @Step("Выполнить логин с email: {email} и паролем: {password}")
+    @Step("Выполнить вход пользователя: {email}")
     public void login(String email, String password) {
         loginEmail.setValue(email);
         loginPassword.setValue(password);

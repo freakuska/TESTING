@@ -107,7 +107,7 @@ namespace SecurityLib.Tests
 
             var errors = _validator.Validate(password);
 
-            Assert.True(errors.Count >= 4, $"Ожидали минимум 4 ошибки, получили {errors.Count}");
+            Assert.True(errors.Count >= 4, $"пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ 4 пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ {errors.Count}");
 
             Assert.Contains(errors, e => e.Code == "LEN");
             Assert.Contains(errors, e => e.Code == "UPPER");

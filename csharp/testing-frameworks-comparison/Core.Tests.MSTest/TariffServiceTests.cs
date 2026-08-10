@@ -15,7 +15,7 @@ namespace Core.Tests.MSTest
         [DataRow("student", 1, 4.0)]
         public void CalcPrice_ValidPlans_ReturnsCorrectPrice(string plan, int months, double expected)
         {
-            // Приведение expected к decimal (в тестах может быть double)
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ expected пїЅ decimal (пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ double)
             Assert.AreEqual((decimal)expected, TariffService.CalcPrice(plan, months));
         }
 

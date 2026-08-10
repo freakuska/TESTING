@@ -23,7 +23,7 @@ namespace Core
         {
             var basePrice = CalcPrice(plan, months);
             if (plan.ToLowerInvariant() == "student" && age < 23)
-                return basePrice * 0.8m; // скидка 20% без округления
+                return basePrice * 0.8m; // пїЅпїЅпїЅпїЅпїЅпїЅ 20% пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 
             return basePrice;
         }

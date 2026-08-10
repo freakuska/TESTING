@@ -11,8 +11,10 @@ namespace TestingBD
 {
     public class InsertData
     {
-        public static string ConnectionString =
-            @"Server=(localdb)\test;Database=Cloth;Trusted_Connection=True;TrustServerCertificate=True;";
+        public static string ConnectionString =>
+            Environment.GetEnvironmentVariable("CLOTH_DB_CONNECTION")
+            ?? throw new InvalidOperationException(
+                "Не задана переменная окружения CLOTH_DB_CONNECTION.");
 
         public static async Task InsertTestDataAsync()
         {

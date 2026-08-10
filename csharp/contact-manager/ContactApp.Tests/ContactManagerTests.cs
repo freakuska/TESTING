@@ -1,4 +1,4 @@
-﻿namespace ContactApp.Testsss
+﻿namespace ContactApp.Tests
 {
     [TestClass]
     public class ContactManagerTests

@@ -2,12 +2,15 @@ namespace RegressionLab;
 
 public static class DateUtils
 {
-    // BUGS: ��� ������������ ��������������� ����������; ���������� ������������� ����������; ��������� ������.
     public static int OverlapMinutes(DateTime start1, DateTime end1, DateTime start2, DateTime end2)
     {
+        if (start1 > end1) (start1, end1) = (end1, start1);
+        if (start2 > end2) (start2, end2) = (end2, start2);
+
         var start = start1 > start2 ? start1 : start2;
         var end = end1 < end2 ? end1 : end2;
-        // Bug: ���������� ������������� �������� � ��������� � ������� �������
-        return (int)Math.Ceiling((end - start).TotalMinutes);
+        if (end <= start) return 0;
+
+        return (int)(end - start).TotalMinutes;
     }
 }

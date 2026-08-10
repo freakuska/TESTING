@@ -2,14 +2,15 @@ namespace RegressionLab;
 
 public static class PriceCalculator
 {
-    // BUGS: 1) ��� ����������� �� ������ 2) ���������� ���������� (ToEven) � 3) ��������� ��������� ������� �������� ������.
     public static decimal CalculateFinal(decimal netPrice, decimal vatRate, decimal discountPercent)
     {
-        // Bug: ����������� ��������
-        decimal vat = netPrice * vatRate;
-        decimal gross = netPrice + vat;
-        decimal afterDiscount = gross * (1 - discountPercent / 100m);
-        // Bug: ���������� ToEven
-        return Math.Round(afterDiscount, 2, MidpointRounding.ToEven);
+        if (netPrice < 0) throw new ArgumentOutOfRangeException(nameof(netPrice));
+        if (vatRate < 0) throw new ArgumentOutOfRangeException(nameof(vatRate));
+        if (discountPercent is < 0 or > 100)
+            throw new ArgumentOutOfRangeException(nameof(discountPercent));
+
+        var discountedNet = netPrice * (1 - discountPercent / 100m);
+        var finalPrice = discountedNet * (1 + vatRate);
+        return Math.Round(finalPrice, 2, MidpointRounding.AwayFromZero);
     }
 }

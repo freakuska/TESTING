@@ -4,13 +4,12 @@ namespace RegressionLab;
 
 public static class StringNormalizer
 {
-    // BUGS: ��������� ������������� � �������� �����, ������������� ����������� �� �������������.
     public static string NormalizeProductCode(string? raw)
     {
-        if (raw == null) return string.Empty;
-        var s = raw.Trim();
-        // Bug: ���������� �������������/�������, �� ����������� ��������� �����
-        s = Regex.Replace(s, "\s+", "-");
-        return s;
+        if (string.IsNullOrWhiteSpace(raw)) return string.Empty;
+
+        var normalized = raw.Trim().ToUpperInvariant();
+        normalized = Regex.Replace(normalized, "[^A-Z0-9]+", "-");
+        return normalized.Trim('-');
     }
 }
