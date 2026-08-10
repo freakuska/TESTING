@@ -1,28 +1,18 @@
-# Ignore Visual Studio temporary files
-.vs/
-*.suo
-*.user
-*.userosscache
-*.sln.docstates
-
-# Ignore build output
+# .NET
 bin/
 obj/
-
-# Ignore NuGet packages
-packages/
-
-# Ignore ReSharper cache
-_ReSharper.*/
-*.[Rr]e[Ss]harper
-
-# Ignore Test Results
+.vs/
 TestResults/
 
-# Ignore local config files
-appsettings.Development.json
-appsettings.Local.json
+# Java
+target/
+.idea/
+*.iml
+allure-results/
+allure-report/
 
-# Ignore macOS and Linux system files
+# OS and editors
 .DS_Store
 Thumbs.db
+*.user
+*.suo
